@@ -1,6 +1,6 @@
 NAME=mandelbrot
 CXX=g++
-CXXFLAGS+=-std=c++17 -Wall -Wextra -Werror -pedantic
+CXXFLAGS+=-std=c++17 -Wall -Wextra -Werror -pedantic -pthread
 
 SRCEXT:=.cpp
 OBJEXT:=.o
@@ -13,6 +13,7 @@ MODS:=main
 MODS+=gradient
 MODS+=color-palette
 MODS+=transforms
+MODS+=compute_worker
 
 SRCS+=$(addprefix $(SRCDIR)/,$(addsuffix $(SRCEXT),$(MODS)))
 OBJS+=$(addprefix $(OBJDIR)/,$(addsuffix $(OBJEXT),$(MODS)))
@@ -36,7 +37,7 @@ endif
 all: $(TGT)
 
 $(TGT): $(OBJS)
-	$(CXX) -o $@ $(OBJS) $(LIBRARIES)
+	$(CXX) -o $@ $(OBJS) $(LIBRARIES) -pthread
 
 $(OBJDIR)/%$(OBJEXT): $(SRCDIR)/%$(SRCEXT)
 	$(CXX) -o $@ -c $^ $(CXXFLAGS)
